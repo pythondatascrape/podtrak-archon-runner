@@ -46,6 +46,25 @@ node dist/mac.js setup --server https://<machine>.<tailnet>.ts.net:8443
 Run setup again after each update. The Mac program and the extension must be the same version;
 a Mac program of another version gets no jobs.
 
+## Workflow Map
+
+The `workflows` setting maps each action to an Archon workflow and its inputs. To run the `fix`
+workflow for one to five issues, sometimes in another repository, set:
+
+```text
+fix=fix(issues:numbers, issue_repo:repo)
+```
+
+- `numbers` is 1 to 5 different whole numbers from 1 to 2147483647, separated by commas with no
+  spaces, for example `69,70,71`.
+- `repo` is a GitHub repository written as `owner/name`, for example `octo/hello-world`.
+
+A start whose input breaks its type ends at once, naming the input. An input the start leaves out is
+not passed, so the workflow's own default applies. When the run ends, the extension that started it
+receives the workflow's result.
+
+## Status
+
 Check the service, the last contact with the board and each run:
 
 ```sh
